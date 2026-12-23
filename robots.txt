@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://campaignchat.ai/sitemap.xml

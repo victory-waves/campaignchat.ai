@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Chat: an AI campaign assistant that knows your voters</title>
+<meta name="description" content="Campaign Chat answers questions about every voter in your district with exact counts, breakdowns and maps. Built by Victory Waves for candidates, campaign staff and political consultants.">
+<link rel="canonical" href="https://campaignchat.ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://campaignchat.ai/">
+<meta property="og:title" content="Campaign Chat: an AI campaign assistant that knows your voters">
+<meta property="og:description" content="Ask about every voter in your district and get exact counts, breakdowns and maps. By Victory Waves.">
+<meta property="og:image" content="https://campaignchat.ai/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<meta name="theme-color" content="#0A1020">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Campaign Chat","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android, Web","url":"https://campaignchat.ai/","description":"An AI campaign assistant that answers questions about every voter in your district with exact counts, breakdowns and maps.","publisher":{"@type":"Organization","name":"Victory Waves","url":"https://www.victorywaves.com"},"offers":[{"@type":"Offer","name":"Campaign Chat, one state","price":"100","priceCurrency":"USD"},{"@type":"Offer","name":"Campaign Chat, national","price":"250","priceCurrency":"USD"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Campaign Chat?","acceptedAnswer":{"@type":"Answer","text":"Campaign Chat is an AI assistant for political campaigns, built by Victory Waves. You ask questions about the voters in your state or district in plain words, and it answers with exact counts, breakdowns and maps from the voter file."}},
+{"@type":"Question","name":"Where does the voter data come from?","acceptedAnswer":{"@type":"Answer","text":"From the voter file Victory Waves maintains for every state, with party, age, vote history, districts and modeled survey opinions for each voter."}},
+{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$100 a month for one state, or $250 a month for every state. There is a 12-month minimum, then it continues month to month."}},
+{"@type":"Question","name":"Does it work in Spanish?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app and its answers work in English and Spanish."}},
+{"@type":"Question","name":"Can I use it inside Claude?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Victory Waves plugin for Claude answers the same voter questions inside Claude, and it is included with Campaign Chat."}}]}
+]}
+</script>
+<style>
+:root{--bg:#0A1020;--card:hsl(222 40% 11%);--pop:hsl(222 38% 14%);--line:hsl(222 30% 20%);--fg:#EEF1F8;--mute:hsl(222 15% 70%);--violet:hsl(262 83% 58%);--violet-text:hsl(260 77% 80%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--fg);font:16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--violet-text)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--violet);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border:1px solid var(--line);color:var(--fg)}
+.btn:focus-visible{outline:3px solid var(--violet-text);outline-offset:3px}
+.hero{position:relative;padding:0 0 64px;background:linear-gradient(180deg,rgba(10,16,32,.55),var(--bg) 92%),url(img/wave-bg.jpg) center/cover no-repeat}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:48px 0 18px;max-width:14ch;letter-spacing:-.01em}
+.hero p.lede{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:46ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stores{margin-top:18px;color:var(--mute);font-size:14px}
+.chat{margin-top:44px;max-width:620px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.bubble{padding:12px 16px;border-radius:16px;max-width:88%}
+.me{justify-self:end;background:var(--violet);color:#fff;border-bottom-right-radius:4px}
+.cia{background:var(--pop);border-bottom-left-radius:4px}
+.cia table{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.cia td{padding:4px 0;border-bottom:1px solid var(--line)}.cia td:last-child{text-align:right}
+.example-note{font-size:12px;color:var(--mute)}
+section.wrap{padding-top:56px;padding-bottom:56px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 10px}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600;color:var(--violet-text);margin:0 0 8px}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mute)}
+.qs{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.qs li{background:var(--pop);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px}
+.price b{display:block;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+.price span{color:var(--mute);font-size:16px;font-weight:500}
+.price ul{margin:14px 0 18px;padding-left:18px;color:var(--mute)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <div class="wrap">
+  <header class="top">
+   <a class="brand" href="/"><img src="img/icon.png" alt="" width="32" height="32">Campaign Chat</a>
+   <a class="btn ghost" href="#pricing" data-cta="nav">Pricing</a>
+  </header>
+  <h1>Ask anything about your voters.</h1>
+  <p class="lede">Campaign Chat is an AI campaign assistant that knows every voter in your district. Ask in plain words and get exact counts, breakdowns and maps in seconds.</p>
+  <div class="cta">
+   <a class="btn primary" href="https://www.victorywaves.com/campaign-chat?utm_source=campaignchat.ai&amp;utm_medium=referral&amp;utm_campaign=landing" data-cta="hero">Get Campaign Chat</a>
+   <a class="btn ghost" href="https://calendly.com/tom-victorywaves/victory-waves" data-cta="demo">Book a demo</a>
+  </div>
+  <p class="stores">Coming soon to the App Store and Google Play. Works on the web and inside Claude today.</p>
+  <div class="chat" aria-label="Example conversation">
+   <div class="bubble me">How many prime Democratic voters are in my State House district, by age?</div>
+   <div class="bubble cia">Here's the breakdown for your district's Democrats who voted in at least two of the last three primaries:
+    <table><tr><td>18–34</td><td>1,214</td></tr><tr><td>35–49</td><td>2,086</td></tr><tr><td>50–64</td><td>3,402</td></tr><tr><td>65+</td><td>4,951</td></tr></table>
+   </div>
+   <div class="example-note">Example conversation with illustrative numbers.</div>
+  </div>
+ </div>
+</div>
+
+<main>
+<section class="wrap">
+ <p class="kicker">Questions campaigns ask</p>
+ <h2>Your whole voter file, one question away</h2>
+ <p class="sub">No filters to learn and no spreadsheets. Cia, your campaign assistant, turns a plain question into an exact count from the voter file.</p>
+ <ul class="qs">
+  <li>Break my city down by ward and party</li>
+  <li>How many households have a senior voter?</li>
+  <li>Who are my prime voters?</li>
+  <li>Map my congressional district by party</li>
+  <li>Party by age by county</li>
+  <li>When is my next election and filing deadline?</li>
+  <li>How many unaffiliated voters skipped the last primary?</li>
+ </ul>
+</section>
+
+<section class="wrap">
+ <p class="kicker">What you get</p>
+ <h2>Built for the way campaigns work</h2>
+ <div class="grid">
+  <div class="card"><h3>Exact counts</h3><p>Every answer is counted from the voter file, never estimated: party, age, vote history, households and modeled survey opinions.</p></div>
+  <div class="card"><h3>Every district</h3><p>Congressional, state senate, state house, county, city, ward and election district. Ask about any layer of the ballot.</p></div>
+  <div class="card"><h3>Maps and tables</h3><p>Get a map of your district colored by party, or a table you can share with your team in one tap.</p></div>
+  <div class="card"><h3>Strategy with real dates</h3><p>Ask for a campaign plan and it uses your race's actual election and filing dates.</p></div>
+  <div class="card"><h3>Talk or type</h3><p>Speak your question on the go, in English or Spanish.</p></div>
+  <div class="card"><h3>Also in Claude</h3><p>The Victory Waves plugin for Claude answers the same questions inside Claude.</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="pricing">
+ <p class="kicker">Pricing</p>
+ <h2>One price, every voter</h2>
+ <p class="sub">12-month minimum, then month to month.</p>
+ <div class="grid">
+  <div class="card price"><h3>One state</h3><b>$100<span> / month</span></b>
+   <ul><li>Every voter in your state</li><li>Campaign Chat on web and phone</li><li>The Victory Waves plugin for Claude</li></ul>
+   <a class="btn primary" href="https://www.victorywaves.com/campaign-chat?utm_source=campaignchat.ai&amp;utm_medium=referral&amp;utm_campaign=landing" data-cta="price-state">Get started</a></div>
+  <div class="card price"><h3>National</h3><b>$250<span> / month</span></b>
+   <ul><li>Every voter in every state</li><li>Campaign Chat on web and phone</li><li>The Victory Waves plugin for Claude</li></ul>
+   <a class="btn ghost" href="https://calendly.com/tom-victorywaves/victory-waves" data-cta="price-national">Talk to us</a></div>
+ </div>
+</section>
+
+<section class="wrap" id="faq">
+ <p class="kicker">FAQ</p>
+ <h2>Questions</h2>
+ <details><summary>What is Campaign Chat?</summary><p>Campaign Chat is an AI assistant for political campaigns, built by Victory Waves. You ask questions about the voters in your state or district in plain words, and it answers with exact counts, breakdowns and maps from the voter file.</p></details>
+ <details><summary>Where does the voter data come from?</summary><p>From the voter file Victory Waves maintains for every state, with party, age, vote history, districts and modeled survey opinions for each voter.</p></details>
+ <details><summary>How much does it cost?</summary><p>$100 a month for one state, or $250 a month for every state. There is a 12-month minimum, then it continues month to month.</p></details>
+ <details><summary>Does it work in Spanish?</summary><p>Yes. The app and its answers work in English and Spanish.</p></details>
+ <details><summary>Can I use it inside Claude?</summary><p>Yes. The Victory Waves plugin for Claude answers the same voter questions inside Claude, and it is included with Campaign Chat.</p></details>
+ <p style="margin-top:22px">Learn the ideas behind the numbers: <a href="https://www.victorywaves.com/blog/prime-voters-explained">prime voters</a>, <a href="https://www.victorywaves.com/blog/householding-explained">householding</a> and <a href="https://www.victorywaves.com/blog/know-your-districts-explained">your district stack</a>.</p>
+</section>
+</main>
+
+<footer>
+ <div class="wrap row">
+  <span>Campaign Chat is made by <a href="https://www.victorywaves.com">Victory Waves</a>.</span>
+  <span><a href="https://www.victorywaves.com/legal/privacy-policy">Privacy</a> · <a href="https://www.victorywaves.com/legal/terms">Terms</a></span>
+ </div>
+</footer>
+
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify alias people.set people.set_once set_config get_distinct_id get_property".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_AdweWhIUhnUq9Li5f14lV7aQIZ5bDqlvsyTWfnebLc5",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",persistence:"memory",respect_dnt:true});
+posthog.register({site:"campaignchat.ai"});
+document.addEventListener("click",function(e){var a=e.target.closest("a[data-cta]");if(a)posthog.capture("cta_click",{cta:a.dataset.cta,href:a.href});});
+</script>
+</body>
+</html>

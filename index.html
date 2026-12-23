@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campaign Chat: an AI campaign assistant that knows your voters</title>
-<meta name="description" content="Campaign Chat answers questions about every voter in your district with exact counts, breakdowns and maps. Built by Victory Waves for candidates, campaign staff and political consultants.">
+<title>Campaign Chat: voter file insights for your AI workflows</title>
+<meta name="description" content="Campaign Chat gives campaigns 200+ voter file fields in real time for insights, strategy and automation, on your phone or in Claude. From the award-winning team at Victory Waves.">
 <link rel="canonical" href="https://campaignchat.ai/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://campaignchat.ai/">
-<meta property="og:title" content="Campaign Chat: an AI campaign assistant that knows your voters">
+<meta property="og:title" content="Campaign Chat: voter file insights for your AI workflows">
 <meta property="og:description" content="Ask about every voter in your district and get exact counts, breakdowns and maps. By Victory Waves.">
 <meta property="og:image" content="https://campaignchat.ai/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,139 +30,284 @@
 ]}
 </script>
 <style>
-:root{--bg:#0A1020;--card:hsl(222 40% 11%);--pop:hsl(222 38% 14%);--line:hsl(222 30% 20%);--fg:#EEF1F8;--mute:hsl(222 15% 70%);--violet:hsl(262 83% 58%);--violet-text:hsl(260 77% 80%)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--fg);font:16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--violet-text)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
-.brand img{width:32px;height:32px;border-radius:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
-.btn.primary{background:var(--violet);color:#fff}
-.btn.primary:hover{filter:brightness(1.08)}
-.btn.ghost{border:1px solid var(--line);color:var(--fg)}
-.btn:focus-visible{outline:3px solid var(--violet-text);outline-offset:3px}
-.hero{position:relative;padding:0 0 64px;background:linear-gradient(180deg,rgba(10,16,32,.55),var(--bg) 92%),url(img/wave-bg.jpg) center/cover no-repeat}
-.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:48px 0 18px;max-width:14ch;letter-spacing:-.01em}
-.hero p.lede{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:46ch;margin:0 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.stores{margin-top:18px;color:var(--mute);font-size:14px}
-.chat{margin-top:44px;max-width:620px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
-.bubble{padding:12px 16px;border-radius:16px;max-width:88%}
-.me{justify-self:end;background:var(--violet);color:#fff;border-bottom-right-radius:4px}
-.cia{background:var(--pop);border-bottom-left-radius:4px}
-.cia table{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
-.cia td{padding:4px 0;border-bottom:1px solid var(--line)}.cia td:last-child{text-align:right}
-.example-note{font-size:12px;color:var(--mute)}
-section.wrap{padding-top:56px;padding-bottom:56px}
-h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 10px}
-.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600;color:var(--violet-text);margin:0 0 8px}
-.sub{color:var(--mute);max-width:60ch;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin:0 0 6px;font-size:18px}
-.card p{margin:0;color:var(--mute)}
-.qs{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
-.qs li{background:var(--pop);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px}
-.price b{display:block;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
-.price span{color:var(--mute);font-size:16px;font-weight:500}
-.price ul{margin:14px 0 18px;padding-left:18px;color:var(--mute)}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600}
-details p{color:var(--mute);margin:10px 0 0}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
-footer .row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@font-face{font-family:"RNF";src:url(/fonts/RubberNippleFactoryBlack.ttf) format("truetype");font-display:swap}
+body{margin:0;background:#0A1020}
+a{color:#AA82FF}a:hover{color:#C9B0FF}
+.cc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;box-sizing:border-box}
+.cc-brand{background:linear-gradient(135deg,#6a27f6,#9b5cff);color:#fff}
+.cc-brand:hover{color:#fff;filter:brightness(1.08)}
+.cc-out{border:1px solid rgba(255,255,255,.22);color:#F2F4F8}
+.cc-out:hover{color:#fff;background:rgba(255,255,255,.06)}
+.cc-burger{display:none}
+@media (max-width:760px){.cc-links{display:none!important}.cc-burger{display:flex!important}}
+@media (min-width:761px){.cc-menu{display:none!important}}
+html,body{overflow-x:clip}.cc-menu[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="hero">
- <div class="wrap">
-  <header class="top">
-   <a class="brand" href="/"><img src="img/icon.png" alt="" width="32" height="32">Campaign Chat</a>
-   <a class="btn ghost" href="#pricing" data-cta="nav">Pricing</a>
-  </header>
-  <h1>Ask anything about your voters.</h1>
-  <p class="lede">Campaign Chat is an AI campaign assistant that knows every voter in your district. Ask in plain words and get exact counts, breakdowns and maps in seconds.</p>
-  <div class="cta">
-   <a class="btn primary" href="https://www.victorywaves.com/campaign-chat?utm_source=campaignchat.ai&amp;utm_medium=referral&amp;utm_campaign=landing" data-cta="hero">Get Campaign Chat</a>
-   <a class="btn ghost" href="https://calendly.com/tom-victorywaves/victory-waves" data-cta="demo">Book a demo</a>
-  </div>
-  <p class="stores">Coming soon to the App Store and Google Play. Works on the web and inside Claude today.</p>
-  <div class="chat" aria-label="Example conversation">
-   <div class="bubble me">How many prime Democratic voters are in my State House district, by age?</div>
-   <div class="bubble cia">Here's the breakdown for your district's Democrats who voted in at least two of the last three primaries:
-    <table><tr><td>18–34</td><td>1,214</td></tr><tr><td>35–49</td><td>2,086</td></tr><tr><td>50–64</td><td>3,402</td></tr><tr><td>65+</td><td>4,951</td></tr></table>
-   </div>
-   <div class="example-note">Example conversation with illustrative numbers.</div>
-  </div>
- </div>
+<div style="font-family: Montserrat, system-ui, sans-serif; background: #0A1020; color: #F2F4F8">
+
+<header style="position: sticky; top: 0; z-index: 5; background: linear-gradient(135deg,#5b1fe0,#8b4dff)">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="/" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center"><img src="/img/checkwave-white.png" alt="" style="width: 30px; height: auto"></span>
+<span style="font-size: 22px; font-weight: 600; letter-spacing: .2px">Campaign Chat</span></a>
+<div class="cc-links" style="display: flex; gap: 22px; align-items: center; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<a href="#how" style="color: #FFFFFF; text-decoration: none">How it works</a>
+<a href="#pricing" style="color: #FFFFFF; text-decoration: none">Pricing</a>
+<a href="#faq" style="color: #FFFFFF; text-decoration: none">FAQ</a>
+<a href="https://www.victorywaves.com/sign-in" style="color: #FFFFFF; text-decoration: none">Sign in</a>
+</div>
+<button class="cc-burger" type="button" id="cc-burger" aria-label="Open menu" aria-expanded="false" aria-controls="cc-menu" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #FFFFFF; align-items: center; justify-content: center; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</nav>
+<div id="cc-menu" class="cc-menu" hidden style="background: #0A1020; border-bottom: 1px solid rgba(255,255,255,.08); padding: 8px 24px 20px; display: flex; flex-direction: column">
+<a href="#how" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.06)">How it works</a>
+<a href="#pricing" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.06)">Pricing</a>
+<a href="#faq" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.06)">FAQ</a>
+<a href="https://www.victorywaves.com/sign-in" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500">Sign in</a>
+<a href="#pricing" class="cc-btn cc-brand" style="margin-top: 12px; width: 100%">Get Campaign Chat</a>
+</div>
+</header>
+
+<section style="max-width: 860px; margin: 0 auto; padding: 64px 24px 24px; text-align: center; display: flex; flex-direction: column; align-items: center">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background: rgba(170,130,255,.14); color: #C3A6FF; padding: 12px 22px; font-size: 16px; font-weight: 500">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+AI + Voter Data</p>
+<h1 style="margin: 28px 0 0; font-family: RNF, Montserrat, sans-serif; font-weight: 400; font-size: clamp(40px, 10vw, 68px); line-height: 1.02; color: #FFFFFF; text-wrap: balance">Voter File Insights</h1>
+<p style="margin: 14px 0 0; font-size: clamp(22px, 5.5vw, 32px); font-weight: 300; color: #C7CEDC">For Your AI Workflows</p>
+<p style="margin: 28px 0 0; max-width: 640px; font-size: 20px; line-height: 1.6; color: #A9B3C7">Access 200+ fields in real time for insights, strategy, and automation. Works with Claude, or wherever you use AI.</p>
+<div style="margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<a href="#pricing" data-cta="hero-get" class="cc-btn cc-brand" style="min-width: 260px; min-height: 52px; font-size: 17px; box-shadow: 0 8px 24px rgba(106,39,246,.35)">Get Campaign Chat
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#pricing" class="cc-btn cc-out" style="min-width: 210px">View Pricing</a>
+</div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #8E98AD">iPhone and Android apps coming soon.</p>
+<a href="https://www.petitionvalidator.com/blog/chicago-petition-signatures-2026-data" target="_blank" rel="noopener noreferrer" style="margin-top: 28px; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #E6E9F2; text-decoration: none; font-size: 15px; font-weight: 500">
+<img src="/img/expy-award-2026.png" alt="2026 Expy Award winner badge" style="width: 40px; height: 40px; flex-shrink: 0">
+<span>From the award-winning team at Victory Waves</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<p style="margin: 14px 0 0; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #8E98AD">Powered by <span style="color: #E6E9F2; font-weight: 700">TargetSmart</span></p>
+<div style="margin-top: 48px; display: flex; justify-content: center">
+<div style="perspective: 1400px; padding: 8px 24px 24px">
+<div style="width: 330px; max-width: 78vw; box-sizing: border-box; border-radius: 40px; background: #1C1917; padding: 10px; box-shadow: -18px 22px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.2); transform: rotateY(-18deg) rotateX(4deg)">
+<div style="border-radius: 31px; overflow: hidden; background: #0A1020">
+<img src="/img/app-voter-stats.jpg" alt="Campaign Chat on a phone showing voter stats for New Haven, Connecticut: prime Democrats, Republicans and unaffiliated voters" style="width: 100%; height: auto; display: block">
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #0E1628; border-top: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06)">
+<div style="max-width: 1000px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #A9B3C7">Read-only, by design</p>
+<p style="margin: 12px 0 0; font-size: 22px; font-weight: 600; line-height: 1.4; color: #FFFFFF">Counts and breakdowns only. No voter records leave the system, and Campaign Chat cannot edit your campaign or contact anyone.</p>
+</div>
+<a href="https://www.petitionvalidator.com/blog/chicago-petition-signatures-2026-data" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 14px; min-height: 44px; color: #FFFFFF; text-underline-offset: 4px; flex: 0 1 340px">
+<img src="/img/expy-award-2026.png" alt="2026 Expy Award winner badge" style="width: 64px; height: 64px; flex-shrink: 0">
+<span style="font-weight: 600; line-height: 1.4">Our petition signature research won a 2026 Expy Award</span>
+</a>
+</div>
+</section>
+
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #AA82FF">How it works</p>
+<h2 style="margin: 10px 0 0; font-size: 40px; font-weight: 700; line-height: 1.15; color: #FFFFFF">From a question to a plan in three steps</h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px">
+<p style="margin: 0; width: 36px; height: 36px; border-radius: 50%; background: rgba(170,130,255,.15); color: #AA82FF; font-weight: 700; display: flex; align-items: center; justify-content: center">1</p>
+<h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 600; color: #FFFFFF">Pick your campaign</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">Sign in and choose the race. Campaign Chat knows your state, district and voter file.</p>
+</div>
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px">
+<p style="margin: 0; width: 36px; height: 36px; border-radius: 50%; background: rgba(170,130,255,.15); color: #AA82FF; font-weight: 700; display: flex; align-items: center; justify-content: center">2</p>
+<h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 600; color: #FFFFFF">Ask in plain words</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">Type or say it the way you would ask a colleague. Get exact counts and breakdowns in seconds.</p>
+</div>
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px">
+<p style="margin: 0; width: 36px; height: 36px; border-radius: 50%; background: rgba(170,130,255,.15); color: #AA82FF; font-weight: 700; display: flex; align-items: center; justify-content: center">3</p>
+<h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 600; color: #FFFFFF">Act on it</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">Save the audience, see it on a map, or turn it into a strategy built on real election dates.</p>
+</div>
+</div>
+<h3 style="margin: 48px 0 0; font-size: 22px; font-weight: 600; color: #FFFFFF">What you can ask</h3>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px">
+
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #AA82FF">Exact voter counts</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #E6E9F2">“How many registered Democrats in my state are under 30?”</p>
 </div>
 
-<main>
-<section class="wrap">
- <p class="kicker">Questions campaigns ask</p>
- <h2>Your whole voter file, one question away</h2>
- <p class="sub">No filters to learn and no spreadsheets. Cia, your campaign assistant, turns a plain question into an exact count from the voter file.</p>
- <ul class="qs">
-  <li>Break my city down by ward and party</li>
-  <li>How many households have a senior voter?</li>
-  <li>Who are my prime voters?</li>
-  <li>Map my congressional district by party</li>
-  <li>Party by age by county</li>
-  <li>When is my next election and filing deadline?</li>
-  <li>How many unaffiliated voters skipped the last primary?</li>
- </ul>
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #AA82FF">Any district</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #E6E9F2">“Break down State House District 12 by party and age.”</p>
+</div>
+
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #AA82FF">Prime voters</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #E6E9F2">“How many prime voters are in my county?”</p>
+</div>
+
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #AA82FF">Households</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #E6E9F2">“How many households are in Ward 3?”</p>
+</div>
+
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #AA82FF">Cross-tabs</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #E6E9F2">“Cross-tab party, age group and vote history for my city.”</p>
+</div>
+
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #AA82FF">A map of the result</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #E6E9F2">“Show me a map of that.”</p>
+</div>
+
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #AA82FF">Campaign strategy</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #E6E9F2">“Write a strategy for my state house race.”</p>
+</div>
+
+<div style="background: #111A2E; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #AA82FF">Election dates</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #E6E9F2">“When is the next election for state senate?”</p>
+</div>
+
+</div>
 </section>
 
-<section class="wrap">
- <p class="kicker">What you get</p>
- <h2>Built for the way campaigns work</h2>
- <div class="grid">
-  <div class="card"><h3>Exact counts</h3><p>Every answer is counted from the voter file, never estimated: party, age, vote history, households and modeled survey opinions.</p></div>
-  <div class="card"><h3>Every district</h3><p>Congressional, state senate, state house, county, city, ward and election district. Ask about any layer of the ballot.</p></div>
-  <div class="card"><h3>Maps and tables</h3><p>Get a map of your district colored by party, or a table you can share with your team in one tap.</p></div>
-  <div class="card"><h3>Strategy with real dates</h3><p>Ask for a campaign plan and it uses your race's actual election and filing dates.</p></div>
-  <div class="card"><h3>Talk or type</h3><p>Speak your question on the go, in English or Spanish.</p></div>
-  <div class="card"><h3>Also in Claude</h3><p>The Victory Waves plugin for Claude answers the same questions inside Claude.</p></div>
- </div>
+<section id="pricing" style="background: #0E1628">
+<div style="max-width: 1000px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #AA82FF">Pricing</p>
+<h2 style="margin: 10px 0 0; font-size: 40px; font-weight: 700; color: #FFFFFF">One plan, two sizes</h2>
+<p style="margin: 8px 0 0; font-size: 16px; color: #A9B3C7">Every voter in your state, or in the country. The app and Claude are both included.</p>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px">
+
+<div style="background: #111A2E; border: 2px solid #7C3AED; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; color: #FFFFFF">Single state</h3>
+<p style="margin: 4px 0 0; font-size: 14px; color: #A9B3C7">Counts and breakdowns for every voter in your state</p>
+</div>
+<p style="margin: 0; font-size: 36px; font-weight: 700; color: #AA82FF; font-variant-numeric: tabular-nums">$100<span style="margin-left: 4px; font-size: 16px; font-weight: 500; color: #8E98AD">/mo</span></p>
+<p style="margin: 0; font-size: 14px; color: #A9B3C7">12-month minimum, then monthly</p>
+<div style="display: flex; flex-direction: column; gap: 10px; flex: 1">
+
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>The Campaign Chat app on iPhone and Android</span>
+</div>
+
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>Campaign Chat in Claude</span>
+</div>
+
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>List Builder: filters, map and AI chat over every voter in the state</span>
+</div>
+
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>A dashboard for your organization</span>
+</div>
+
+</div>
+<a href="https://www.victorywaves.com/register?plan=starter" data-cta="plan-single-state" class="cc-btn cc-brand" style="width: 100%">Get Campaign Chat</a>
+</div>
+
+<div style="background: #111A2E; border: 2px solid #7C3AED; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; color: #FFFFFF">National</h3>
+<p style="margin: 4px 0 0; font-size: 14px; color: #A9B3C7">Counts and breakdowns for every voter in every state</p>
+</div>
+<p style="margin: 0; font-size: 36px; font-weight: 700; color: #AA82FF; font-variant-numeric: tabular-nums">$250<span style="margin-left: 4px; font-size: 16px; font-weight: 500; color: #8E98AD">/mo</span></p>
+<p style="margin: 0; font-size: 14px; color: #A9B3C7">12-month minimum, then monthly</p>
+<div style="display: flex; flex-direction: column; gap: 10px; flex: 1">
+
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>The Campaign Chat app on iPhone and Android</span>
+</div>
+
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>Campaign Chat in Claude</span>
+</div>
+
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>List Builder: filters, map and AI chat over every voter in the country</span>
+</div>
+
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>A dashboard for your organization</span>
+</div>
+
+</div>
+<a href="https://www.victorywaves.com/register?plan=starter&amp;region=national" data-cta="plan-national" class="cc-btn cc-brand" style="width: 100%">Get Campaign Chat</a>
+</div>
+
+</div>
+</div>
 </section>
 
-<section class="wrap" id="pricing">
- <p class="kicker">Pricing</p>
- <h2>One price, every voter</h2>
- <p class="sub">12-month minimum, then month to month.</p>
- <div class="grid">
-  <div class="card price"><h3>One state</h3><b>$100<span> / month</span></b>
-   <ul><li>Every voter in your state</li><li>Campaign Chat on web and phone</li><li>The Victory Waves plugin for Claude</li></ul>
-   <a class="btn primary" href="https://www.victorywaves.com/campaign-chat?utm_source=campaignchat.ai&amp;utm_medium=referral&amp;utm_campaign=landing" data-cta="price-state">Get started</a></div>
-  <div class="card price"><h3>National</h3><b>$250<span> / month</span></b>
-   <ul><li>Every voter in every state</li><li>Campaign Chat on web and phone</li><li>The Victory Waves plugin for Claude</li></ul>
-   <a class="btn ghost" href="https://calendly.com/tom-victorywaves/victory-waves" data-cta="price-national">Talk to us</a></div>
- </div>
+<section id="faq" style="max-width: 820px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #AA82FF">FAQ</p>
+<h2 style="margin: 10px 0 0; font-size: 40px; font-weight: 700; color: #FFFFFF">Questions campaigns ask us</h2>
+<div style="margin-top: 28px; display: flex; flex-direction: column">
+
+<div style="border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #FFFFFF">Where does the voter data come from?</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">From the voter file Victory Waves maintains for every state, with party, age, vote history and districts for each voter.</p>
+</div>
+
+<div style="border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #FFFFFF">Can Campaign Chat change anything or contact voters?</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">No. It answers with counts and breakdowns. No individual voter records leave the system, and it cannot edit your campaign or contact anyone.</p>
+</div>
+
+<div style="border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #FFFFFF">Is there a contract?</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">A 12-month minimum, then it bills monthly.</p>
+</div>
+
+<div style="border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #FFFFFF">Do I need Claude?</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">No. Use the Campaign Chat app on your phone, or add it to Claude if you already work there. Both come with the plan.</p>
+</div>
+
+</div>
 </section>
 
-<section class="wrap" id="faq">
- <p class="kicker">FAQ</p>
- <h2>Questions</h2>
- <details><summary>What is Campaign Chat?</summary><p>Campaign Chat is an AI assistant for political campaigns, built by Victory Waves. You ask questions about the voters in your state or district in plain words, and it answers with exact counts, breakdowns and maps from the voter file.</p></details>
- <details><summary>Where does the voter data come from?</summary><p>From the voter file Victory Waves maintains for every state, with party, age, vote history, districts and modeled survey opinions for each voter.</p></details>
- <details><summary>How much does it cost?</summary><p>$100 a month for one state, or $250 a month for every state. There is a 12-month minimum, then it continues month to month.</p></details>
- <details><summary>Does it work in Spanish?</summary><p>Yes. The app and its answers work in English and Spanish.</p></details>
- <details><summary>Can I use it inside Claude?</summary><p>Yes. The Victory Waves plugin for Claude answers the same voter questions inside Claude, and it is included with Campaign Chat.</p></details>
- <p style="margin-top:22px">Learn the ideas behind the numbers: <a href="https://www.victorywaves.com/blog/prime-voters-explained">prime voters</a>, <a href="https://www.victorywaves.com/blog/householding-explained">householding</a> and <a href="https://www.victorywaves.com/blog/know-your-districts-explained">your district stack</a>.</p>
+<section style="background: #0E1628; border-top: 1px solid rgba(255,255,255,.06)">
+<div style="max-width: 900px; margin: 0 auto; padding: 80px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<h2 style="margin: 0; font-family: RNF, Montserrat, sans-serif; font-weight: 400; font-size: 56px; line-height: 1; color: #FFFFFF">STOP DIGGING</h2>
+<p style="margin: -8px 0 0; font-size: 30px; font-weight: 300; color: #C7CEDC">through spreadsheets. Just ask.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a href="#pricing" class="cc-btn cc-brand">Get Campaign Chat</a>
+<a href="https://calendly.com/tom-victorywaves/victory-waves" data-cta="closing-demo" class="cc-btn cc-out">Book a demo</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #8E98AD">Our team brings 50+ years of campaign and AI experience.</p>
+</div>
 </section>
-</main>
 
-<footer>
- <div class="wrap row">
-  <span>Campaign Chat is made by <a href="https://www.victorywaves.com">Victory Waves</a>.</span>
-  <span><a href="https://www.victorywaves.com/legal/privacy-policy">Privacy</a> · <a href="https://www.victorywaves.com/legal/terms">Terms</a></span>
- </div>
+<footer style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: #8E98AD">
+<span><span style="font-weight: 600; color: #C7CEDC; font-size: 15px">Campaign Chat</span> · by <a href="https://www.victorywaves.com" style="color: #8E98AD">Victory Waves</a></span>
+<span style="display: flex; gap: 18px"><a href="https://www.victorywaves.com/legal/privacy-policy" style="color: #8E98AD">Privacy</a><a href="https://www.victorywaves.com/legal/terms" style="color: #8E98AD">Terms</a><a href="https://www.victorywaves.com/help" style="color: #8E98AD">Help</a></span>
 </footer>
 
+</div>
+<script>
+(function(){var b=document.getElementById("cc-burger"),m=document.getElementById("cc-menu");
+function set(o){m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Close menu":"Open menu");}
+b.addEventListener("click",function(){set(m.hidden);});
+m.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});})();
+</script>
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify alias people.set people.set_once set_config get_distinct_id get_property".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init("phc_AdweWhIUhnUq9Li5f14lV7aQIZ5bDqlvsyTWfnebLc5",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",persistence:"memory",respect_dnt:true});

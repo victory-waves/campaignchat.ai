@@ -27,7 +27,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/Montserrat-Variable.woff2" crossorigin>
 <link rel="preload" as="font" type="font/ttf" href="/fonts/RubberNippleFactoryBlack.ttf" crossorigin>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Campaign Chat", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android, Web", "url": "https://campaignchat.ai/", "description": "Campaign Chat gives campaigns 200+ voter file fields in real time for insights, strategy and automation, on your phone or in Claude. From the award-winning team at Victory Waves.", "image": "https://campaignchat.ai/img/og.png", "publisher": {"@type": "Organization", "name": "Victory Waves", "url": "https://www.victorywaves.com", "logo": "https://campaignchat.ai/img/icon.png"}, "offers": [{"@type": "Offer", "name": "Campaign Chat, national", "price": "250", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Campaign Chat, single state", "price": "100", "priceCurrency": "USD"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does the voter data come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the voter file Victory Waves maintains for every state, with party, age, vote history and districts for each voter."}}, {"@type": "Question", "name": "Can Campaign Chat change anything or contact voters?", "acceptedAnswer": {"@type": "Answer", "text": "It can save lists and artifacts to your campaign, but it never edits voter records or contacts anyone. No individual voter records leave the system."}}, {"@type": "Question", "name": "Is there a contract?", "acceptedAnswer": {"@type": "Answer", "text": "A 12-month minimum, with a 30-day money-back guarantee."}}, {"@type": "Question", "name": "Do I need Claude?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use the Campaign Chat app on your phone, or add it to Claude if you already work there. Both come with the plan."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Campaign Chat", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android, Web", "url": "https://campaignchat.ai/", "description": "Campaign Chat gives campaigns 200+ voter file fields in real time for insights, strategy and automation, on your phone or in Claude. From the award-winning team at Victory Waves.", "image": "https://campaignchat.ai/img/og.png", "publisher": {"@type": "Organization", "name": "Victory Waves", "url": "https://www.victorywaves.com", "logo": "https://campaignchat.ai/img/icon.png"}, "offers": [{"@type": "Offer", "name": "Campaign Chat, national", "price": "250", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Campaign Chat, single state", "price": "100", "priceCurrency": "USD"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does the voter data come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the voter file Victory Waves maintains for every state, with party, age, vote history and districts for each voter."}}, {"@type": "Question", "name": "Can Campaign Chat change anything or contact voters?", "acceptedAnswer": {"@type": "Answer", "text": "It can save lists and artifacts to your campaign, but it never edits voter records or contacts anyone. No individual voter records leave the system."}}, {"@type": "Question", "name": "Is there a contract?", "acceptedAnswer": {"@type": "Answer", "text": "A 12-month minimum, with a 30-day money-back guarantee."}}, {"@type": "Question", "name": "Do I need Claude?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use Campaign Chat in Claude today; the iPhone and Android app is coming soon. Both come with the plan."}}]}]}
 </script>
 <style>@font-face{font-family:"Montserrat";src:url(/fonts/Montserrat-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
@@ -64,6 +64,7 @@ a{color:#AA82FF}a:hover{color:#C9B0FF}
 .cc-dialog{width:min(440px,calc(100vw - 32px));border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#10182B;color:#F2F4F8;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .cc-dialog button.cc-btn{font-family:inherit;cursor:pointer;border:0}.cc-dialog button.cc-out{background:transparent;border:1px solid rgba(255,255,255,.22)}
 @media (max-width:480px){.cc-dialog button.cc-btn{flex:1 1 100%}}
+.cc-field{display:flex;flex-direction:column;gap:6px}.cc-field[hidden]{display:none}input.cc-select,textarea.cc-select{width:100%;font-family:inherit}textarea.cc-select{padding:12px 14px;resize:vertical;min-height:96px}.cc-select::placeholder{color:#6F7A91}.cc-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cc-status:empty{display:none}.cc-status.ok{color:#7EE2A8}.cc-status.err{color:#FF9B9B}button.cc-submit{font-family:inherit;cursor:pointer;border:0}button.cc-submit[disabled]{opacity:.6;cursor:wait}.cc-dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
 .cc-dialog::backdrop{background:rgba(5,8,18,.7);backdrop-filter:blur(3px)}
 .cc-select{min-height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#0A1020;color:#F2F4F8;padding:0 14px;font:inherit;font-size:16px}
 .cc-select:focus-visible,.cc-btn:focus-visible{outline:2px solid #AA82FF;outline-offset:2px}
@@ -82,6 +83,7 @@ html,body{overflow-x:clip}.cc-menu[hidden]{display:none!important}*{box-sizing:b
 <a href="#how" style="color: #FFFFFF; text-decoration: none">How it works</a>
 <a href="#pricing" style="color: #FFFFFF; text-decoration: none">Pricing</a>
 <a href="#faq" style="color: #FFFFFF; text-decoration: none">FAQ</a>
+<a href="#contact" style="color: #FFFFFF; text-decoration: none">Contact</a>
 <a href="https://www.victorywaves.com/login" style="color: #FFFFFF; text-decoration: none">Sign in</a>
 </div>
 <button class="cc-burger" type="button" id="cc-burger" aria-label="Open menu" aria-expanded="false" aria-controls="cc-menu" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #FFFFFF; align-items: center; justify-content: center; cursor: pointer">
@@ -92,8 +94,9 @@ html,body{overflow-x:clip}.cc-menu[hidden]{display:none!important}*{box-sizing:b
 <a href="#how" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.06)">How it works</a>
 <a href="#pricing" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.06)">Pricing</a>
 <a href="#faq" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.06)">FAQ</a>
+<a href="#contact" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.06)">Contact</a>
 <a href="https://www.victorywaves.com/login" style="min-height: 48px; display: flex; align-items: center; color: #F2F4F8; text-decoration: none; font-size: 17px; font-weight: 500">Sign in</a>
-<a href="#pricing" class="cc-btn cc-brand" style="margin-top: 12px; width: 100%">Get Started</a>
+<a href="#early-access" class="cc-btn cc-brand" style="margin-top: 12px; width: 100%">Get Started</a>
 </div>
 </header>
 
@@ -109,7 +112,7 @@ AI + Voter Data</p>
 <p style="margin: 14px 0 0; font-size: clamp(22px, 5.5vw, 32px); font-weight: 300; color: #C7CEDC">For Your AI Workflows</p>
 <p style="margin: 28px 0 0; max-width: 640px; font-size: 20px; line-height: 1.6; color: #A9B3C7">Access 200+ fields in real time for insights, strategy, and automation. Works with Claude, or wherever you use AI.</p>
 <div class="cc-ctas">
-<a href="#pricing" data-cta="hero-get" class="cc-btn cc-brand" style="min-width: 260px; min-height: 52px; font-size: 17px; box-shadow: 0 8px 24px rgba(106,39,246,.35)">Get Started
+<a href="#early-access" data-cta="hero-get" class="cc-btn cc-brand" style="min-width: 260px; min-height: 52px; font-size: 17px; box-shadow: 0 8px 24px rgba(106,39,246,.35)">Get Started
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <a href="#pricing" class="cc-btn cc-out" style="min-width: 210px">View Pricing</a>
 </div>
@@ -231,7 +234,7 @@ AI + Voter Data</p>
 
 <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
-<span>The Campaign Chat app on iPhone and Android</span>
+<span>The Campaign Chat app on iPhone and Android (coming soon)</span>
 </div>
 
 <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
@@ -250,7 +253,7 @@ AI + Voter Data</p>
 </div>
 
 </div>
-<a href="https://www.victorywaves.com/register?plan=starter&amp;region=national" data-cta="plan-national" class="cc-btn cc-brand" style="width: 100%">Get Started</a>
+<a href="#early-access" data-cta="plan-national" data-plan="national" class="cc-btn cc-brand" style="width: 100%">Get Started</a>
 </div>
 
 <div style="background: #111A2E; border: 2px solid #7C3AED; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
@@ -264,7 +267,7 @@ AI + Voter Data</p>
 
 <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>
-<span>The Campaign Chat app on iPhone and Android</span>
+<span>The Campaign Chat app on iPhone and Android (coming soon)</span>
 </div>
 
 <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #E6E9F2">
@@ -283,7 +286,7 @@ AI + Voter Data</p>
 </div>
 
 </div>
-<a href="https://www.victorywaves.com/register?plan=starter" data-cta="plan-single-state" data-pick-state class="cc-btn cc-brand" style="width: 100%">Get Started</a>
+<a href="#early-access" data-cta="plan-single-state" data-plan="state" class="cc-btn cc-brand" style="width: 100%">Get Started</a>
 </div>
 
 </div>
@@ -312,7 +315,7 @@ AI + Voter Data</p>
 
 <div style="border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0">
 <h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #FFFFFF">Do I need Claude?</h3>
-<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">No. Use the Campaign Chat app on your phone, or add it to Claude if you already work there. Both come with the plan.</p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #A9B3C7">No. Use Campaign Chat in Claude today; the iPhone and Android app is coming soon. Both come with the plan.</p>
 </div>
 
 </div>
@@ -320,29 +323,73 @@ AI + Voter Data</p>
 
 <section style="background: #0E1628; border-top: 1px solid rgba(255,255,255,.06)">
 <div style="max-width: 900px; margin: 0 auto; padding: 80px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px">
-<h2 style="margin: 0; font-family: RNF, Montserrat, sans-serif; font-weight: 400; font-size: clamp(36px, 9vw, 56px); line-height: 1.05; color: #FFFFFF; text-wrap: balance">Voter data, meet Claude</h2>
+<h2 style="margin: 0; font-family: RNF, Montserrat, sans-serif; font-weight: 400; font-size: clamp(36px, 9vw, 56px); line-height: 1.14; color: #FFFFFF; text-wrap: balance">Voter data, meet Claude</h2>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
-<a href="#pricing" class="cc-btn cc-brand">Get Started</a>
+<a href="#early-access" class="cc-btn cc-brand">Get Started</a>
 <a href="https://calendly.com/tom-victorywaves/victory-waves" data-cta="closing-demo" class="cc-btn cc-out">Book a demo</a>
 </div>
 <p style="margin: 0; font-size: 14px; color: #8E98AD">Our team brings 50+ years of campaign and AI experience.</p>
 </div>
 </section>
 
+<section id="updates" style="border-top: 1px solid rgba(255,255,255,.06)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start">
+<div style="flex: 1 1 320px; max-width: 460px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">Questions?</h2>
+<p style="margin: 8px 0 18px; font-size: 15px; line-height: 1.55; color: #A9B3C7">Send us a message and we'll get back to you shortly.</p>
+<a href="#contact" class="cc-btn cc-out">Contact us</a>
+</div>
+<form id="cc-news-form" novalidate style="flex: 1 1 320px; max-width: 460px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">Get product updates</h2>
+<label for="cc-news-email" style="display: block; margin: 14px 0 8px; font-size: 14px; font-weight: 600; color: #E6E9F2">Email address</label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<input id="cc-news-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="cc-select" style="flex: 1 1 220px">
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="cc-hp">
+<button type="submit" class="cc-btn cc-brand cc-submit">Subscribe</button>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #8E98AD">Monthly. Unsubscribe anytime.</p>
+<p class="cc-status" role="status" aria-live="polite" style="margin: 8px 0 0; font-size: 14px"></p>
+</form>
+</div>
+</section>
+
 <footer style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: #8E98AD">
 <span><span style="font-weight: 600; color: #C7CEDC; font-size: 15px">Campaign Chat</span> · by <a href="https://www.victorywaves.com" style="color: #8E98AD">Victory Waves</a></span>
-<span style="display: flex; gap: 18px"><a href="https://www.victorywaves.com/legal/privacy-policy" style="color: #8E98AD">Privacy</a><a href="https://www.victorywaves.com/legal/terms" style="color: #8E98AD">Terms</a><a href="https://www.victorywaves.com/help/mcp" style="color: #8E98AD">Help</a></span>
+<span style="display: flex; gap: 18px"><a href="https://www.victorywaves.com/legal/privacy-policy" style="color: #8E98AD">Privacy</a><a href="https://www.victorywaves.com/legal/terms" style="color: #8E98AD">Terms</a><a href="https://www.victorywaves.com/help/mcp" style="color: #8E98AD">Help</a><a href="#contact" style="color: #8E98AD">Contact</a></span>
 </footer>
 
-<dialog id="cc-state" class="cc-dialog" aria-labelledby="cc-state-title">
-<form id="cc-state-form" method="dialog" style="display: flex; flex-direction: column; gap: 16px">
-<h2 id="cc-state-title" style="margin: 0; font-size: 24px; font-weight: 700; color: #FFFFFF">Which state?</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A9B3C7">Single state covers every voter in the state you pick. $100/mo, 12‑month minimum, 30‑day money‑back guarantee.</p>
-<label for="cc-state-select" style="font-size: 14px; font-weight: 600; color: #E6E9F2">State</label>
-<select id="cc-state-select" name="state" required class="cc-select"><option value="">Choose a state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
+<dialog id="cc-early" class="cc-dialog" aria-labelledby="cc-early-title">
+<form id="cc-early-form" novalidate style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="cc-early-title" style="margin: 0; font-size: 24px; font-weight: 700; color: #FFFFFF">Get early access</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A9B3C7">Campaign Chat is opening to campaigns in stages. Tell us about your race and we'll reach out to get you set up.</p>
+<div class="cc-field"><label for="cc-early-name" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Name</label><input id="cc-early-name" name="name" required autocomplete="name" placeholder="Your name" class="cc-select"></div>
+<div class="cc-field"><label for="cc-early-email" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Email</label><input id="cc-early-email" name="email" type="email" required autocomplete="email" placeholder="your@email.com" class="cc-select"></div>
+<div class="cc-field"><label for="cc-early-phone" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Phone (Optional)</label><input id="cc-early-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" class="cc-select"></div>
+<div class="cc-field"><label for="cc-early-org" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Campaign or organization (Optional)</label><input id="cc-early-org" name="org" autocomplete="organization" placeholder="e.g. Smith for State Senate" class="cc-select"></div>
+<div class="cc-field"><label for="cc-early-plan" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Plan</label><select id="cc-early-plan" name="plan" class="cc-select"><option value="national">National, $250/mo</option><option value="state">Single state, $100/mo</option><option value="unsure" selected>Not sure yet</option></select></div>
+<div class="cc-field" id="cc-early-state-wrap" hidden><label for="cc-early-state" style="font-size: 14px; font-weight: 600; color: #E6E9F2">State</label><select id="cc-early-state" name="state" class="cc-select"><option value="">Choose a state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></div>
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="cc-hp">
+<p class="cc-status" role="status" aria-live="polite" style="margin: 0; font-size: 14px"></p>
 <div style="display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px">
-<button type="button" class="cc-btn cc-out" id="cc-state-cancel">Cancel</button>
-<button type="submit" class="cc-btn cc-brand">Continue to payment</button>
+<button type="button" class="cc-btn cc-out" data-close>Cancel</button>
+<button type="submit" class="cc-btn cc-brand cc-submit">Request early access</button>
+</div>
+</form>
+</dialog>
+
+<dialog id="cc-contact" class="cc-dialog" aria-labelledby="cc-contact-title">
+<form id="cc-contact-form" novalidate style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="cc-contact-title" style="margin: 0; font-size: 24px; font-weight: 700; color: #FFFFFF">Contact us</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A9B3C7">Send us a message and we'll get back to you shortly.</p>
+<div class="cc-field"><label for="cc-contact-name" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Name</label><input id="cc-contact-name" name="name" required autocomplete="name" placeholder="Your name" class="cc-select"></div>
+<div class="cc-field"><label for="cc-contact-email" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Email</label><input id="cc-contact-email" name="email" type="email" required autocomplete="email" placeholder="your@email.com" class="cc-select"></div>
+<div class="cc-field"><label for="cc-contact-phone" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Phone (Optional)</label><input id="cc-contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" class="cc-select"></div>
+<div class="cc-field"><label for="cc-contact-message" style="font-size: 14px; font-weight: 600; color: #E6E9F2">Message</label><textarea id="cc-contact-message" name="message" required rows="4" placeholder="Your message..." class="cc-select"></textarea></div>
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="cc-hp">
+<p class="cc-status" role="status" aria-live="polite" style="margin: 0; font-size: 14px"></p>
+<div style="display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px">
+<button type="button" class="cc-btn cc-out" data-close>Cancel</button>
+<button type="submit" class="cc-btn cc-brand cc-submit">Submit</button>
 </div>
 </form>
 </dialog>
@@ -353,11 +400,33 @@ AI + Voter Data</p>
 function set(o){m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Close menu":"Open menu");}
 b.addEventListener("click",function(){set(m.hidden);});
 m.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});})();
-(function(){var dl=document.getElementById("cc-state"),f=document.getElementById("cc-state-form"),sel=document.getElementById("cc-state-select");
-document.querySelectorAll("[data-pick-state]").forEach(function(a){a.addEventListener("click",function(e){if(!dl.showModal)return;e.preventDefault();dl.showModal();sel.focus();});});
-document.getElementById("cc-state-cancel").addEventListener("click",function(){dl.close();});
-dl.addEventListener("click",function(e){if(e.target===dl)dl.close();});
-f.addEventListener("submit",function(e){e.preventDefault();if(!sel.value){sel.reportValidity();return;}window.location.href="https://www.victorywaves.com/register?plan=starter&state="+encodeURIComponent(sel.value);});})();
+(function(){var API="https://www.victorywaves.com";
+function ph(n,p){try{window.posthog&&posthog.capture(n,p||{});}catch(e){}}
+function dlg(id){return document.getElementById(id);}
+var early=dlg("cc-early"),contact=dlg("cc-contact"),plan=dlg("cc-early-plan"),sw=dlg("cc-early-state-wrap"),st=dlg("cc-early-state");
+function syncState(){var on=plan.value==="state";sw.hidden=!on;st.required=on;}
+plan.addEventListener("change",syncState);
+function open(d,first){if(!d.showModal)return false;d.showModal();var f=d.querySelector("[autofocus]")||d.querySelector("input:not(.cc-hp),textarea");if(f)f.focus();return true;}
+function openEarly(p){if(p)plan.value=p;syncState();ph("early_access_opened",{plan:plan.value});return open(early);}
+document.addEventListener("click",function(e){var a=e.target.closest('a[href="#early-access"],a[href="#contact"]');if(!a)return;
+var ok=a.getAttribute("href")==="#early-access"?openEarly(a.dataset.plan):(ph("contact_opened"),open(contact));if(ok)e.preventDefault();});
+[early,contact].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-close]"))d.close();});});
+if(location.hash==="#early-access")openEarly();else if(location.hash==="#contact")open(contact);
+function valid(f){var bad=[].slice.call(f.querySelectorAll("input,select,textarea")).filter(function(x){return !x.checkValidity();});if(bad.length){bad[0].reportValidity();return false;}return true;}
+function send(f,url,body,okMsg,ev){var s=f.querySelector(".cc-status"),b=f.querySelector(".cc-submit"),t=b.textContent;
+s.className="cc-status";s.textContent="";b.disabled=true;b.textContent="Sending...";
+var data=JSON.stringify(body);return fetch(API+url,{method:"POST",headers:{"Content-Type":"application/json"},body:data}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok)throw new Error(j.error||"");return j;});},function(err){if(!(err instanceof TypeError))throw err;return fetch(API+url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:data});})
+.then(function(){s.className="cc-status ok";s.textContent=okMsg;f.reset();if(f.id==="cc-early-form")syncState();ph(ev.n,ev.p);if(window.gtag&&window.CC_ADS_CONVERSION)gtag("event","conversion",{send_to:window.CC_ADS_CONVERSION});return true;})
+.catch(function(err){s.className="cc-status err";s.textContent=err&&err.message&&err.message.length<120?err.message:"Something went wrong. Please try again.";ph(ev.n+"_failed");})
+.finally(function(){b.disabled=false;b.textContent=t;});}
+var ef=dlg("cc-early-form");ef.addEventListener("submit",function(e){e.preventDefault();if(!valid(ef))return;var v=function(n){return(ef.elements[n].value||"").trim();};
+var pl={national:"National, $250/mo",state:"Single state, $100/mo",unsure:"Not sure yet"}[v("plan")];if(v("plan")==="state")pl+=" ("+v("state")+")";
+var msg="Campaign Chat early access request\nPlan: "+pl+(v("org")?"\nCampaign or organization: "+v("org"):"")+(v("phone")?"\nPhone: "+v("phone"):"");
+send(ef,"/api/contact",{name:v("name"),email:v("email"),message:msg,source:"campaignchat-early-access",website:v("website")},"Thanks! You're on the list. We'll be in touch soon.",{n:"early_access_submitted",p:{plan:v("plan")}});});
+var cf=dlg("cc-contact-form");cf.addEventListener("submit",function(e){e.preventDefault();if(!valid(cf))return;var v=function(n){return(cf.elements[n].value||"").trim();};
+send(cf,"/api/contact",{name:v("name"),email:v("email"),message:v("message")+(v("phone")?"\n\nPhone: "+v("phone"):""),source:"campaignchat-contact",website:v("website")},"Thank you for your message! We'll get back to you soon.",{n:"contact_submitted"});});
+var nf=dlg("cc-news-form");nf.addEventListener("submit",function(e){e.preventDefault();if(!valid(nf))return;
+send(nf,"/api/newsletter/subscribe",{email:nf.elements.email.value.trim(),list:"vw",source:"campaignchat",website:nf.elements.website.value},"You're subscribed.",{n:"newsletter_subscribed"});});})();
 (function(){var t=document.getElementById("cc-track"),d=document.querySelectorAll(".cc-dot");
 d.forEach(function(x){x.addEventListener("click",function(){t.scrollTo({left:t.clientWidth*+x.dataset.slide,behavior:"smooth"});});});
 t.addEventListener("scroll",function(){var i=Math.round(t.scrollLeft/t.clientWidth);d.forEach(function(x,j){x.classList.toggle("on",j===i);if(j===i)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});},{passive:true});})();

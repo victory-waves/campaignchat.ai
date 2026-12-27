@@ -156,8 +156,14 @@ AI + Voter Data</p>
 <section id="how" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #AA82FF">How it works</p>
 <h2 style="margin: 10px 0 0; font-size: 40px; font-weight: 700; line-height: 1.15; color: #FFFFFF">From a question to a plan in three steps</h2>
-<div style="margin-top: 36px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); background: #111A2E; aspect-ratio: 16 / 9">
-<video src="/video/campaign-chat.mp4" poster="/img/video-thumbnail.jpg" controls playsinline preload="metadata" style="display: block; width: 100%; height: 100%" aria-label="Campaign Chat demo video"></video>
+<div id="ccv" style="position: relative; margin-top: 36px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); background: #111A2E; aspect-ratio: 16 / 9">
+<video src="/video/campaign-chat.mp4" poster="/img/video-thumbnail.jpg" playsinline preload="metadata" style="display: block; width: 100%; height: 100%" aria-label="Campaign Chat demo video"></video>
+<button type="button" aria-label="Play video" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; cursor: pointer">
+<span style="width: 84px; height: 84px; border-radius: 50%; background: rgba(10,15,30,.55); border: 2px solid rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .15s, background .15s"><svg width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true" style="margin-left: 5px"><path d="M6 4l15 8-15 8z"/></svg></span>
+</button>
+<script>(()=>{const w=document.getElementById('ccv'),v=w.querySelector('video'),b=w.querySelector('button'),i=b.firstElementChild;
+b.onmouseenter=()=>{i.style.transform='scale(1.08)';i.style.background='rgba(10,15,30,.75)'};b.onmouseleave=()=>{i.style.transform='';i.style.background='rgba(10,15,30,.55)'};
+b.onclick=()=>{if(!v.controls){v.controls=true;b.style.bottom="56px"}v.play()};v.onplay=()=>{b.style.display='none'};v.onpause=()=>{if(!v.seeking)b.style.display='flex'};v.onended=()=>{b.style.display='flex'};})();</script>
 </div>
 <h3 style="margin: 48px 0 0; font-size: 22px; font-weight: 600; color: #FFFFFF">What you can ask</h3>
 <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px">

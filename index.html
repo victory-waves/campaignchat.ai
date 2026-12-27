@@ -71,6 +71,21 @@ a{color:#AA82FF}a:hover{color:#C9B0FF}
 .cc-select:focus-visible,.cc-btn:focus-visible{outline:2px solid #AA82FF;outline-offset:2px}
 html,body{overflow-x:clip}.cc-menu[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11524296058"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-11524296058');
+</script>
+<!-- Meta Pixel: Victory Waves (same pixel as victorywaves.com) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2760299491025660');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2760299491025660&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <div style="font-family: Montserrat, system-ui, sans-serif; background: #0A1020; color: #F2F4F8">
@@ -395,6 +410,10 @@ b.onclick=()=>{if(!v.controls){v.controls=true;b.style.bottom="56px"}v.play()};v
 function set(o){m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Close menu":"Open menu");}
 b.addEventListener("click",function(){set(m.hidden);});
 m.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});})();
+// Google Ads "Submit lead form" conversion label: copy it from Google Ads > Goals > Submit lead form (tag setup).
+// Empty = no conversion fires. Never guess it: a wrong label counts nothing and hides the gap.
+var CC_ADS_LABEL="";
+window.CC_ADS_CONVERSION=CC_ADS_LABEL?"AW-11524296058/"+CC_ADS_LABEL:"";
 (function(){var API="https://www.victorywaves.com";
 function ph(n,p){try{window.posthog&&posthog.capture(n,p||{});}catch(e){}}
 function dlg(id){return document.getElementById(id);}
@@ -411,7 +430,7 @@ function valid(f){var bad=[].slice.call(f.querySelectorAll("input,select,textare
 function send(f,url,body,okMsg,ev){var s=f.querySelector(".cc-status"),b=f.querySelector(".cc-submit"),t=b.textContent;
 s.className="cc-status";s.textContent="";b.disabled=true;b.textContent="Sending...";
 var data=JSON.stringify(body);return fetch(API+url,{method:"POST",headers:{"Content-Type":"application/json"},body:data}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok)throw new Error(j.error||"");return j;});},function(err){if(!(err instanceof TypeError))throw err;return fetch(API+url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:data});})
-.then(function(){s.className="cc-status ok";s.textContent=okMsg;f.reset();if(f.id==="cc-early-form")syncState();ph(ev.n,ev.p);if(window.gtag&&window.CC_ADS_CONVERSION)gtag("event","conversion",{send_to:window.CC_ADS_CONVERSION});return true;})
+.then(function(){s.className="cc-status ok";s.textContent=okMsg;f.reset();if(f.id==="cc-early-form")syncState();ph(ev.n,ev.p);if(f.id==="cc-early-form"&&window.gtag&&window.CC_ADS_CONVERSION)gtag("event","conversion",{send_to:window.CC_ADS_CONVERSION});return true;})
 .catch(function(err){s.className="cc-status err";s.textContent=err&&err.message&&err.message.length<120?err.message:"Something went wrong. Please try again.";ph(ev.n+"_failed");})
 .finally(function(){b.disabled=false;b.textContent=t;});}
 var ef=dlg("cc-early-form");ef.addEventListener("submit",function(e){e.preventDefault();if(!valid(ef))return;var v=function(n){return(ef.elements[n].value||"").trim();};
